@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: loop-campus
+    runtime: docker
+    plan: 0.5c-512mb
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: LOOP_HOST
+        value: 0.0.0.0
+      - key: LOOP_SIGNUP_INVITE_CODE
+        sync: false
+      - key: LOOP_STAFF_INVITE_CODE
+        generateValue: true
+    disk:
+      name: loop-campus-data
+      mountPath: /app/data
+      sizeGB: 1

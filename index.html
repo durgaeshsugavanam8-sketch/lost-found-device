@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8f5" />
+    <meta name="description" content="A campus lost-and-found that helps belongings find their way home." />
+    <title>Loop — Campus lost &amp; found</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <section class="auth-screen" id="authScreen" aria-labelledby="authTitle">
+      <div class="auth-story">
+        <a class="brand brand-light" href="/" aria-label="Loop home"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 16a9 9 0 0 1 15.5-6.3L25 12M25 12V6m0 6h-6M25 16a9 9 0 0 1-15.5 6.3L7 20m0 0v6m0-6h6" /></svg></span><span class="brand-copy"><strong>loop</strong><small>campus care, connected</small></span></a>
+        <div class="story-copy"><p class="eyebrow">NORTHSTAR UNIVERSITY</p><h1>Good things<br />find their way<br /><em>back.</em></h1><p>A more thoughtful way to reconnect lost belongings with the people who miss them.</p></div>
+        <div class="story-art" aria-hidden="true"><div class="story-sun"></div><div class="story-hill hill-one"></div><div class="story-hill hill-two"></div><div class="story-building"><span></span><span></span><span></span></div><div class="story-star">✳</div><div class="story-flower">✿</div></div>
+        <p class="story-note">A little care goes a long way <span>♡</span></p>
+      </div>
+      <div class="auth-panel"><div class="auth-card"><p class="section-kicker">CAMPUS COMMUNITY</p><h2 id="authTitle">Welcome back.</h2><p class="auth-subtitle" id="authSubtitle">Sign in to look for a lost item or help someone find theirs.</p><div class="auth-error" id="authError" role="alert" hidden></div>
+        <form id="authForm" novalidate><div class="field" id="nameField" hidden><label for="authName">Your name</label><input id="authName" name="display_name" maxlength="80" autocomplete="name" placeholder="First and last name" /></div>
+          <div class="field"><label for="authEmail">Campus email</label><input id="authEmail" name="email" type="email" maxlength="254" autocomplete="email" required placeholder="you@northstar.edu" /></div>
+          <div class="field"><label for="authPassword">Password</label><input id="authPassword" name="password" type="password" autocomplete="current-password" required placeholder="At least 12 characters" /></div>
+          <div class="field" id="inviteField" hidden><label for="authInvite">Campus signup invite <span>if required</span></label><input id="authInvite" name="invite_code" maxlength="100" autocomplete="off" placeholder="Provided by your campus" /><label for="authDeskInvite">Desk helper invite <span>optional</span></label><input id="authDeskInvite" name="desk_invite" maxlength="100" autocomplete="off" placeholder="For staff tools only" /></div>
+          <button class="button button-primary auth-submit" id="authSubmit" type="submit">Sign in <span>→</span></button>
+        </form>
+        <p class="auth-switch"><span id="authSwitchText">New to Loop?</span> <button id="authSwitch" type="button">Create an account</button></p>
+        <p class="auth-privacy">Your account and reports are stored by this Loop server. Keep passwords and sensitive ID details out of item reports.</p>
+      </div><p class="auth-footer">Loop · Made for a campus that looks out for one another.</p></div>
+    </section>
+
+    <div class="app-shell" id="appShell" hidden>
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#overview" data-page="overview" aria-label="Loop overview"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 16a9 9 0 0 1 15.5-6.3L25 12M25 12V6m0 6h-6M25 16a9 9 0 0 1-15.5 6.3L7 20m0 0v6m0-6h6" /></svg></span><span class="brand-copy"><strong>loop</strong><small>campus care, connected</small></span></a>
+        <div class="campus-switcher"><span class="campus-crest">N</span><span><strong>Northstar University</strong><small>Campus workspace</small></span><span class="chevron">⌄</span></div>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="primary-nav" aria-label="Main navigation"><button class="nav-link active" data-page="overview"><span class="nav-icon">⌂</span>Overview</button><button class="nav-link" data-page="items"><span class="nav-icon">▤</span>All reports<span class="nav-count" id="navReportCount">0</span></button><button class="nav-link" data-page="matches"><span class="nav-icon">✳</span>Match review<span class="nav-dot" id="matchNavDot" hidden></span></button><button class="nav-link" data-page="recovery"><span class="nav-icon">↗</span>Recovery desk</button></nav>
+        <div class="sidebar-rule"></div><p class="nav-label">A KINDER HANDOFF</p><div class="sidebar-note"><span>♡</span><p>Keep one identifying detail private. It helps the right thing find the right person.</p></div><div class="sidebar-spacer"></div>
+        <div class="profile-card"><span class="avatar" id="profileAvatar">L</span><span class="profile-copy"><strong id="profileName">Campus member</strong><small id="profileRole">Member</small></span><button class="signout-button" id="signoutButton" type="button" title="Sign out" aria-label="Sign out">↪</button></div>
+      </aside>
+
+      <main class="main-area"><header class="topbar"><div class="topbar-left"><button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button><span class="breadcrumb">Northstar University <span>/</span> <strong id="breadcrumbCurrent">Overview</strong></span></div><div class="topbar-actions"><span class="live-status"><i></i> Workspace live</span><button class="icon-button" id="notificationButton" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg><i class="notification-dot" id="notificationDot" hidden></i></button><button class="button button-primary button-top" data-new-report><span>＋</span> New report</button></div></header>
+        <div class="page-content" id="pageContent" tabindex="-1"></div>
+      </main>
+    </div>
+    <div class="notification-host" id="notificationHost"></div>
+    <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+    <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section></div>
+  </body>
+</html>
