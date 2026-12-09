@@ -682,7 +682,7 @@ class LoopHandler(BaseHTTPRequestHandler):
         if not filename:
             self._send_json({"error": "Page not found."}, 404)
             return
-        target = ROOT / filename
+        target = ROOT / "public" / filename
         if not target.is_file():
             self._send_json({"error": "Page not found."}, 404)
             return

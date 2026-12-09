@@ -4,5 +4,7 @@ __pycache__/
 .venv/
 venv/
 data/
+node_modules/
+.netlify/
 .DS_Store
 Thumbs.db
